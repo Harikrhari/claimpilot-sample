@@ -1,0 +1,57 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write   # OIDC to Azure and AWS, no stored cloud secrets
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt fastapi pydantic
+      - run: ruff check src tests
+      - run: pytest -q   # offline: synthetic data + mock model
+
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { cloud: [azure, aws, gcp] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/terraform/${{ matrix.cloud }} init -backend=false
+      - run: terraform -chdir=infra/terraform/${{ matrix.cloud }} fmt -check
+      - run: terraform -chdir=infra/terraform/${{ matrix.cloud }} validate
+
+  image:
+    needs: [test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: az acr login --name ${{ vars.ACR_NAME }}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@v2
+      - name: Build once, push to both registries
+        run: |
+          TAG=${GITHUB_SHA::12}
+          ACR=${{ vars.ACR_NAME }}.azurecr.io/claimpilot:$TAG
+          ECR=${{ vars.ECR_REPOSITORY_URL }}:$TAG
+          docker build -t "$ACR" -t "$ECR" .
+          docker push "$ACR"
+          docker push "$ECR"

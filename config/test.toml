@@ -1,0 +1,28 @@
+# Shared test environment in the cloud: synthetic data, real model endpoints.
+env = "test"
+
+[data]
+source = "dummy"
+claims_path = "data/dummy/claims.jsonl"
+policies_path = "data/dummy/policies.json"
+wordings_dir = "data/dummy/policy_wordings"
+
+[retrieval]
+backend = "azure_ai_search"
+top_k = 4
+
+[models]
+# The Azure lane falls back from one Azure OpenAI deployment to the other.
+# Cross-cloud resilience is handled by Front Door, which moves traffic to the AWS lane (Claude on Bedrock).
+triage = ["azure_openai_fast", "azure_openai_reasoning"]
+decision = ["azure_openai_reasoning"]
+
+[guardrails]
+human_review_over_amount = 10000
+late_report_days = 30
+new_policy_days = 14
+never_auto_decline = true
+
+[audit]
+sink = "azure_blob"
+path = "audit"

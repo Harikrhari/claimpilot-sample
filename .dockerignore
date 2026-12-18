@@ -1,0 +1,7 @@
+.git
+.github
+infra
+tests
+docs
+out
+**/__pycache__

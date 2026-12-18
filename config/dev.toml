@@ -1,0 +1,27 @@
+# Local development: synthetic data, offline mock model, no cloud credentials needed.
+env = "dev"
+
+[data]
+source = "dummy"                      # dummy | warehouse
+claims_path = "data/dummy/claims.jsonl"
+policies_path = "data/dummy/policies.json"
+wordings_dir = "data/dummy/policy_wordings"
+
+[retrieval]
+backend = "local"                     # local | azure_ai_search
+top_k = 4
+
+[models]
+# Each task lists providers in order. The router falls back down the list.
+triage = ["mock"]
+decision = ["mock"]
+
+[guardrails]
+human_review_over_amount = 10000
+late_report_days = 30
+new_policy_days = 14
+never_auto_decline = true
+
+[audit]
+sink = "file"                         # file | azure_blob | s3
+path = "out/audit.jsonl"

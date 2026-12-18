@@ -1,0 +1,27 @@
+# Used by the AWS warm-standby lane. Same image, Claude on Bedrock, audit to S3.
+# Retrieval uses the clause index baked into the image so the lane has no runtime dependency on Azure.
+env = "test"
+
+[data]
+source = "dummy"
+claims_path = "data/dummy/claims.jsonl"
+policies_path = "data/dummy/policies.json"
+wordings_dir = "data/dummy/policy_wordings"
+
+[retrieval]
+backend = "local"
+top_k = 4
+
+[models]
+triage = ["bedrock_claude_fast"]
+decision = ["bedrock_claude_reasoning"]
+
+[guardrails]
+human_review_over_amount = 10000
+late_report_days = 30
+new_policy_days = 14
+never_auto_decline = true
+
+[audit]
+sink = "s3"
+path = "audit"

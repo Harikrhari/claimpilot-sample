@@ -1,0 +1,9 @@
+prefix                  = "cpdemo"
+region                  = "us-east-1"
+vpc_id                  = "vpc-0123456789abcdef0"
+public_subnet_ids       = ["subnet-aaa", "subnet-bbb"]
+private_subnet_ids      = ["subnet-ccc", "subnet-ddd"]
+certificate_arn         = "arn:aws:acm:us-east-1:111111111111:certificate/example"
+image                   = "111111111111.dkr.ecr.us-east-1.amazonaws.com/cpdemo-claimpilot:0.1.0"
+bedrock_model_fast      = "<claude-fast-model-or-inference-profile-id>"
+bedrock_model_reasoning = "<claude-reasoning-model-or-inference-profile-id>"

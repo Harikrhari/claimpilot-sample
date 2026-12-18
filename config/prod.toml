@@ -1,0 +1,28 @@
+# Production: your real claims and policy sources. No mock provider in the chain.
+env = "prod"
+
+[data]
+source = "warehouse"                  # implement connectors/warehouse.py for your system of record
+claims_path = ""
+policies_path = ""
+wordings_dir = ""
+
+[retrieval]
+backend = "azure_ai_search"
+top_k = 5
+
+[models]
+# The Azure lane falls back from one Azure OpenAI deployment to the other.
+# Cross-cloud resilience is handled by Front Door, which moves traffic to the AWS lane (Claude on Bedrock).
+triage = ["azure_openai_fast", "azure_openai_reasoning"]
+decision = ["azure_openai_reasoning"]
+
+[guardrails]
+human_review_over_amount = 10000
+late_report_days = 30
+new_policy_days = 14
+never_auto_decline = true
+
+[audit]
+sink = "azure_blob"
+path = "audit"

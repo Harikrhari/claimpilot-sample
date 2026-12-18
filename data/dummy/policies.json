@@ -1,0 +1,184 @@
+[
+  {
+    "policy_id": "POL-HO-00000",
+    "product": "home",
+    "start_date": "2026-06-25",
+    "end_date": "2028-06-24",
+    "coverage_limit": 302000.0,
+    "deductible": 650.0,
+    "holder": {
+      "name": "Sam Testcase",
+      "email": "sam.testcase0@example.com",
+      "phone": "+1-202-555-0146"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-TR-00001",
+    "product": "travel",
+    "start_date": "2026-09-28",
+    "end_date": "2028-09-27",
+    "coverage_limit": 19500.0,
+    "deductible": 200.0,
+    "holder": {
+      "name": "Taylor Sample",
+      "email": "taylor.sample1@example.com",
+      "phone": "+1-202-555-0111"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-HO-00002",
+    "product": "home",
+    "start_date": "2025-09-24",
+    "end_date": "2027-09-24",
+    "coverage_limit": 135500.0,
+    "deductible": 1250.0,
+    "holder": {
+      "name": "Sam Placeholder",
+      "email": "sam.placeholder2@example.com",
+      "phone": "+1-202-555-0107"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-TR-00003",
+    "product": "travel",
+    "start_date": "2026-07-23",
+    "end_date": "2028-07-22",
+    "coverage_limit": 8500.0,
+    "deductible": 250.0,
+    "holder": {
+      "name": "Quinn Sample",
+      "email": "quinn.sample3@example.com",
+      "phone": "+1-202-555-0173"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-TR-00004",
+    "product": "travel",
+    "start_date": "2025-10-16",
+    "end_date": "2027-10-16",
+    "coverage_limit": 5500.0,
+    "deductible": 50.0,
+    "holder": {
+      "name": "Alex Example",
+      "email": "alex.example4@example.com",
+      "phone": "+1-202-555-0137"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-HO-00005",
+    "product": "home",
+    "start_date": "2026-07-02",
+    "end_date": "2028-07-01",
+    "coverage_limit": 376500.0,
+    "deductible": 850.0,
+    "holder": {
+      "name": "Quinn Mockley",
+      "email": "quinn.mockley5@example.com",
+      "phone": "+1-202-555-0171"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-TR-00006",
+    "product": "travel",
+    "start_date": "2026-05-25",
+    "end_date": "2028-05-24",
+    "coverage_limit": 6500.0,
+    "deductible": 200.0,
+    "holder": {
+      "name": "Quinn Demo",
+      "email": "quinn.demo6@example.com",
+      "phone": "+1-202-555-0147"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-AU-00007",
+    "product": "auto",
+    "start_date": "2025-05-15",
+    "end_date": "2027-05-15",
+    "coverage_limit": 19000.0,
+    "deductible": 300.0,
+    "holder": {
+      "name": "Quinn Demo",
+      "email": "quinn.demo7@example.com",
+      "phone": "+1-202-555-0163"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-TR-00008",
+    "product": "travel",
+    "start_date": "2025-05-31",
+    "end_date": "2027-05-31",
+    "coverage_limit": 11500.0,
+    "deductible": 100.0,
+    "holder": {
+      "name": "Jamie Dummy",
+      "email": "jamie.dummy8@example.com",
+      "phone": "+1-202-555-0146"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-HO-00009",
+    "product": "home",
+    "start_date": "2026-03-17",
+    "end_date": "2028-03-16",
+    "coverage_limit": 192000.0,
+    "deductible": 1250.0,
+    "holder": {
+      "name": "Sam Mockley",
+      "email": "sam.mockley9@example.com",
+      "phone": "+1-202-555-0167"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-HO-00010",
+    "product": "home",
+    "start_date": "2025-12-10",
+    "end_date": "2027-12-10",
+    "coverage_limit": 329500.0,
+    "deductible": 1400.0,
+    "holder": {
+      "name": "Quinn Testcase",
+      "email": "quinn.testcase10@example.com",
+      "phone": "+1-202-555-0115"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-TR-00011",
+    "product": "travel",
+    "start_date": "2025-09-24",
+    "end_date": "2027-09-24",
+    "coverage_limit": 7500.0,
+    "deductible": 100.0,
+    "holder": {
+      "name": "Jordan Dummy",
+      "email": "jordan.dummy11@example.com",
+      "phone": "+1-202-555-0153"
+    },
+    "synthetic": true
+  },
+  {
+    "policy_id": "POL-AU-00012",
+    "product": "auto",
+    "start_date": "2025-01-11",
+    "end_date": "2027-01-11",
+    "coverage_limit": 19500.0,
+    "deductible": 750.0,
+    "holder": {
+      "name": "Casey Fixture",
+      "email": "casey.fixture12@example.com",
+      "phone": "+1-202-555-0176"
+    },
+    "synthetic": true
+  }
+]

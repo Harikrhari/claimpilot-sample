@@ -1,0 +1,9 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+prefix          = "cpdemo"
+location        = "eastus2"
+image           = "acrcpdemoclaimpilot.azurecr.io/claimpilot:0.1.0"
+# Pick models that your subscription and region offer (check the Azure OpenAI model availability page).
+openai_fast_model      = { name = "<fast-chat-model>", version = "<version>" }
+openai_reasoning_model = { name = "<reasoning-chat-model>", version = "<version>" }
+openai_embedding_model = { name = "<embedding-model>", version = "<version>" }
+aws_standby_hostname   = "" # fill after applying infra/terraform/aws
