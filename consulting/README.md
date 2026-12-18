@@ -4,13 +4,13 @@
 
 Principal solution architect · Azure, AWS, Google Cloud · GenAI and agentic AI
 
-I'm Harikrishnan Rajaram, an enterprise solution architect with more than 20 years of hands-on work, from writing .NET and SQL in 2001 to leading production agentic AI programs today. I've consulted for more than 20 Fortune 500 companies across banking, healthcare, retail, logistics, insurance and utilities.
+I'm Harikrishnan Rajaram, an enterprise solution architect with more than 20 years of hands-on work, from writing .NET and SQL in 2001 to leading production agentic AI programs today. I've provided solution consulting to more than 20 Fortune 500 companies across banking, healthcare, retail, logistics, insurance and utilities.
 
 I work across Azure, AWS and Google Cloud, and across Claude, ChatGPT, Gemini and Grok. I start from the business problem, then pick the cloud, model and data platform that fit it.
 
-**I take on part-time consulting engagements, working remotely.**
+**I take on part-time solution consulting engagements, working remotely.**
 
-📧 **Email me: [hexperformance@hex.com](mailto:hexperformance@hex.com?subject=Consulting%20enquiry)** · Philadelphia area, working remotely across the US
+📧 **Email me: [hexperformance@hex.com](mailto:hexperformance@hex.com?subject=Solution%20consulting%20enquiry)** · Philadelphia area, working remotely across the US
 
 | 20+ | 20+ | 3 | 25+ |
 | :-: | :-: | :-: | :-: |
@@ -128,4 +128,4 @@ Real-time data, GenAI and three clouds, often in the same program.
 
 Tell me what you're trying to build or fix. I'll reply with a few questions and an outline of how I'd approach it, including the artifacts you'd get.
 
-📧 **[hexperformance@hex.com](mailto:hexperformance@hex.com?subject=Consulting%20enquiry)**
+📧 **[hexperformance@hex.com](mailto:hexperformance@hex.com?subject=Solution%20consulting%20enquiry)**
