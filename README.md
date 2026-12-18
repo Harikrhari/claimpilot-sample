@@ -7,6 +7,8 @@ guide. The client's team implements it; the guide walks them through every step.
 
 Contact: hexperformance@hex.com
 
+About the architect: see [consulting/](consulting/) for certifications, past programs by industry and services.
+
 > All data in `data/dummy/` is synthetic. Names use example.com addresses and 555-01xx numbers.
 > Policy wordings are invented for the demo and are not real insurance contracts.
 
@@ -45,6 +47,7 @@ tests/                offline test suite
 infra/terraform/      azure/ (primary + Front Door) · aws/ (warm standby) · gcp/ (analytics + eval)
 .github/workflows/    CI: lint, tests, terraform validate, build once and push to ACR and ECR
 docs/                 IMPLEMENTATION_GUIDE.md
+consulting/           about the architect: certifications, programs and services
 ```
 
 ## Going to production

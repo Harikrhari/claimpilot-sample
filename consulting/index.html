@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harikrishnan Rajaram consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);
+--ink:light-dark(#0b0d12,#e9ecf5);
+--soft:light-dark(#4a5163,#a8b0c6);
+--zone:light-dark(#eef2ff,#121831);
+--line:light-dark(#d4dbf3,#26304f);
+--cobalt:#1240e0;
+--cobaltDeep:light-dark(#1240e0,#0e2a9c);
+--accent:light-dark(#1240e0,#8fa8ff);
+--code:light-dark(#0b1230,#060914)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:600;margin-bottom:10px}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--accent)}
+.band{padding-block:clamp(32px,4.5vw,68px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;margin-bottom:26px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+
+/* header strip */
+header{background:var(--cobaltDeep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-block:14px}
+header b{font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{color:#dfe6ff;text-decoration:none;font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline}
+
+/* hero */
+.hero{background:var(--cobaltDeep);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .role{font-family:"Space Grotesk",sans-serif;font-size:19px;color:#c9d5ff;margin:14px 0 18px}
+.hero p{color:#eef1ff;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid #fff;cursor:pointer}
+.btn.solid{background:#fff;color:#1240e0}
+.btn.ghost{background:transparent;color:#fff}
+.btn:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.addr{font-size:15px;color:#dfe6ff;margin-top:10px}
+.addr span{font-weight:600;color:#fff}
+.diagram{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:14px}
+.diagram svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:#c9d5ff;margin:8px 2px 0}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig{background:var(--bg);padding:20px}
+.fig strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,4vw,46px);color:var(--accent);line-height:1}
+.fig span{display:block;color:var(--soft);font-size:15px;margin-top:8px}
+
+/* certs */
+.zone{background:var(--zone)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;list-style:none;padding:0;margin:0}
+.certs li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.certs li b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px}
+.certs li span{color:var(--soft);font-size:14px}
+
+/* domains */
+.domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.dom{border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;background:var(--bg)}
+.dom .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--zone);border-radius:4px;padding:2px 8px;margin-bottom:8px}
+.dom h3{margin-bottom:8px}
+.dom p{color:var(--soft);font-size:15px;margin-bottom:10px}
+.dom .out{font-size:15px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:8px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.svc div{background:var(--bg);border-radius:10px;padding:18px;border:1px solid var(--line)}
+.svc h3{margin-bottom:6px}
+.svc p{color:var(--soft);font-size:15px;margin:0}
+
+/* delivery steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:22px 0 8px;counter-reset:s}
+.step{position:relative;padding:16px 14px 16px 0;border-top:4px solid var(--cobalt)}
+.step:nth-child(odd){border-top-color:var(--accent)}
+.step b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px}
+.step span{color:var(--soft);font-size:15px}
+
+/* code */
+.codebox{background:var(--code);color:#e6ebff;border-radius:10px;overflow:hidden;margin-top:18px}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#1240e0;color:#fff;font-size:14px;flex-wrap:wrap}
+.codebar button{min-height:44px;padding:0 16px;border-radius:6px;border:2px solid #fff;background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.codebar button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+pre{margin:0;padding:18px;font:14px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.k{color:#8fa8ff}.s{color:#ffd84a}.c{color:#8a93b5}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+
+/* contact */
+.contact{background:var(--cobaltDeep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact p{color:#eef1ff;font-size:17px}
+.contact ul{margin:0;padding-left:20px;color:#eef1ff}
+.contact li{margin-bottom:6px}
+#copied,#codeCopied{min-height:1.4em}
+footer{font-size:13px;color:var(--soft);text-align:center;padding:18px 16px}
+
+@media(max-width:860px){
+ .hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .step{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap band" style="padding-block:14px">
+  <b>Harikrishnan Rajaram</b>
+  <nav class="scroll" aria-label="Sections">
+   <a href="#certifications">Certifications</a>
+   <a href="#experience">Experience</a>
+   <a href="#more">More programs</a>
+   <a href="#services">Services</a>
+   <a href="#delivery">What you get</a>
+   <a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>I design multicloud and AI systems your team can build.</h1>
+   <div class="role">Principal solution architect · Azure, AWS, Google Cloud · GenAI and agentic AI</div>
+   <p>I'm Harikrishnan Rajaram, an enterprise solution architect with more than 20 years of hands-on work, from writing .NET and SQL in 2001 to leading production agentic AI programs today. I've consulted for more than 20 Fortune 500 companies across banking, healthcare, retail, logistics, insurance and utilities.</p>
+   <p>I work across Azure, AWS and Google Cloud, and across Claude, ChatGPT, Gemini and Grok. I start from the business problem, then pick the cloud, model and data platform that fit it.</p>
+   <p>I take on part-time consulting engagements, working remotely.</p>
+   <div class="btns">
+    <a class="btn solid" href="mailto:hexperformance@hex.com?subject=Consulting%20enquiry">Email me</a>
+    <button class="btn ghost" id="copyEmail" type="button">Copy email address</button>
+   </div>
+   <div class="addr">Email: <span>hexperformance@hex.com</span> · Philadelphia area, working remotely across the US</div>
+   <div class="addr" id="copied" aria-live="polite"></div>
+  </div>
+
+  <div class="diagram">
+   <svg viewBox="0 0 560 400" role="img" aria-label="Reference architecture: three clouds feed a governed data platform, which feeds an agent layer that routes across several AI models behind guardrails">
+    <defs>
+     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd84a"/></marker>
+     <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".08"/></linearGradient>
+    </defs>
+    <g font-family="Space Grotesk, Inter, sans-serif" fill="#fff">
+     <!-- clouds row -->
+     <g>
+      <rect x="10" y="12" width="166" height="70" rx="10" fill="url(#g1)" stroke="#c9d5ff"/>
+      <text x="93" y="42" text-anchor="middle" font-size="17" font-weight="600">Azure</text>
+      <text x="93" y="64" text-anchor="middle" font-size="12" fill="#c9d5ff">regulated primary</text>
+      <rect x="197" y="12" width="166" height="70" rx="10" fill="url(#g1)" stroke="#c9d5ff"/>
+      <text x="280" y="42" text-anchor="middle" font-size="17" font-weight="600">AWS</text>
+      <text x="280" y="64" text-anchor="middle" font-size="12" fill="#c9d5ff">DR and isolated lanes</text>
+      <rect x="384" y="12" width="166" height="70" rx="10" fill="url(#g1)" stroke="#c9d5ff"/>
+      <text x="467" y="42" text-anchor="middle" font-size="17" font-weight="600">Google Cloud</text>
+      <text x="467" y="64" text-anchor="middle" font-size="12" fill="#c9d5ff">analytics and training</text>
+     </g>
+     <path d="M93 84 L93 112 L270 112 L270 132" stroke="#ffd84a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+     <path d="M280 84 L280 132" stroke="#ffd84a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+     <path d="M467 84 L467 112 L290 112 L290 132" stroke="#ffd84a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+     <!-- data platform -->
+     <rect x="60" y="136" width="440" height="78" rx="10" fill="#ffffff" fill-opacity=".14" stroke="#fff" stroke-width="1.5"/>
+     <text x="280" y="166" text-anchor="middle" font-size="18" font-weight="600">Governed data platform</text>
+     <text x="280" y="190" text-anchor="middle" font-size="12.5" fill="#dfe6ff">lakehouse · data mesh · contracts · lineage · vector store</text>
+     <path d="M280 216 L280 244" stroke="#ffd84a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+     <!-- agent layer -->
+     <rect x="10" y="248" width="540" height="96" rx="10" fill="#ffffff" fill-opacity=".1" stroke="#c9d5ff"/>
+     <text x="28" y="274" font-size="16" font-weight="600">Agent layer</text>
+     <text x="28" y="294" font-size="12" fill="#c9d5ff">intake · reasoning · tools · decision</text>
+     <g font-size="13" font-weight="600" text-anchor="middle">
+      <rect x="250" y="262" width="88" height="30" rx="15" fill="#fff"/><text x="294" y="282" fill="#1240e0">Claude</text>
+      <rect x="346" y="262" width="88" height="30" rx="15" fill="#fff"/><text x="390" y="282" fill="#1240e0">GPT</text>
+      <rect x="442" y="262" width="94" height="30" rx="15" fill="#fff"/><text x="489" y="282" fill="#1240e0">Gemini</text>
+      <rect x="250" y="300" width="286" height="30" rx="15" fill="none" stroke="#fff" stroke-dasharray="4 4"/><text x="393" y="320" fill="#fff" font-weight="500">router picks a model per task by cost, speed, risk</text>
+     </g>
+     <!-- guardrails -->
+     <rect x="10" y="356" width="540" height="34" rx="8" fill="#ffd84a"/>
+     <text x="280" y="378" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0b0d12">Guardrails · PII redaction · grounding checks · audit trail · human review</text>
+    </g>
+   </svg>
+   <div class="cap">The pattern I bring to most engagements, adjusted to your clouds and rules.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="figs">
+   <div class="fig"><strong>20+</strong><span>years building enterprise systems</span></div>
+   <div class="fig"><strong>20+</strong><span>Fortune 500 companies advised</span></div>
+   <div class="fig"><strong>3</strong><span>cloud and AI practices built from scratch</span></div>
+   <div class="fig"><strong>25+</strong><span>architects mentored</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band zone" id="certifications">
+ <div class="wrap">
+  <h2>Certifications</h2>
+  <p class="lead">Certified on all three major clouds, on Databricks and Claude, and on the Microsoft track I grew up on.</p>
+  <ul class="certs">
+   <li><b>Google Professional Cloud Architect</b><span>Google Cloud</span></li>
+   <li><b>Google Professional Data Engineer</b><span>Google Cloud</span></li>
+   <li><b>AWS Solutions Architect, Professional</b><span>Amazon Web Services</span></li>
+   <li><b>Azure Solutions Architect (AZ-305)</b><span>Microsoft</span></li>
+   <li><b>Azure AI Engineer (AI-102)</b><span>Microsoft</span></li>
+   <li><b>Databricks Certified Data Engineer Professional</b><span>Databricks</span></li>
+   <li><b>Claude architect certification</b><span>Anthropic</span></li>
+   <li><b>Certified ScrumMaster</b><span>Scrum Alliance</span></li>
+   <li><b>MCSD, MCAD, MCSE, MCP</b><span>Microsoft developer and infrastructure track</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="experience">
+ <div class="wrap">
+  <h2>Experience by industry</h2>
+  <p class="lead">Eight flagship programs I architected, then 15 more below. Client names stay private; the work speaks for itself.</p>
+  <div class="domains" id="domains"></div>
+ </div>
+</section>
+
+<section class="band" id="more" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>15 more programs at enterprise scale</h2>
+  <p class="lead">Real-time data, GenAI and three clouds, often in the same program. Every one is real work I architected; client names stay private.</p>
+  <div class="domains" id="more-domains"></div>
+ </div>
+</section>
+
+<section class="band zone" id="services">
+ <div class="wrap">
+  <h2>What I can do for you</h2>
+  <p class="lead">I design the architecture and write the code. Your team implements it, guided by a step-by-step document. I take these on part time, remotely.</p>
+  <div class="svc" id="svc"></div>
+ </div>
+</section>
+
+<section class="band" id="delivery">
+ <div class="wrap">
+  <h2>Architecture, code and a step-by-step guide</h2>
+  <p>You don't get slides alone. Every engagement includes the architecture design, infrastructure as code, working code and realistic dummy data. You also get an implementation document that guides your team step by step, from setup and configuration to testing and moving to production. Implementing it is up to you, so your team owns it from day one.</p>
+  <p>To see what that looks like, browse ClaimPilot, a sample package for GenAI insurance claims decision support across Azure, AWS and Google Cloud. Its <a href="https://github.com/Harikrhari/claimpilot-sample">code, infrastructure and synthetic data are on GitHub</a>.</p>
+  <div class="steps" id="steps"></div>
+
+  <div class="codebox">
+   <div class="codebar">
+    <span>model_router.py · how I build: same code from dummy data to production</span>
+    <button type="button" id="copyCode">Copy code</button>
+   </div>
+<pre id="code"><span class="c"># Config-driven: dev runs on synthetic data, prod on real sources.</span>
+<span class="k">import</span> os, random
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+
+ENV = os.getenv(<span class="s">"APP_ENV"</span>, <span class="s">"dev"</span>)   <span class="c"># dev | test | prod</span>
+
+<span class="k">@dataclass</span>
+<span class="k">class</span> Claim:
+    claim_id: str
+    amount: float
+    channel: str
+    notes: str
+
+<span class="k">def</span> synthetic_claims(n=<span class="s">50</span>, seed=<span class="s">7</span>):
+    <span class="c">"""Dummy data with the same shape as production. No real PII."""</span>
+    rnd = random.Random(seed)
+    for i in range(n):
+        yield Claim(f<span class="s">"CLM-{i:05d}"</span>, round(rnd.uniform(<span class="s">50</span>, <span class="s">25000</span>), <span class="s">2</span>),
+                    rnd.choice([<span class="s">"web"</span>, <span class="s">"phone"</span>, <span class="s">"branch"</span>]),
+                    rnd.choice([<span class="s">"duplicate charge"</span>, <span class="s">"item not received"</span>, <span class="s">"card lost"</span>]))
+
+<span class="c"># Route each task to the model that fits its cost, speed and risk.</span>
+ROUTES = {
+    <span class="s">"triage"</span>:   {<span class="s">"model"</span>: os.getenv(<span class="s">"FAST_MODEL"</span>, <span class="s">"fast-model"</span>)},
+    <span class="s">"decision"</span>: {<span class="s">"model"</span>: os.getenv(<span class="s">"REASONING_MODEL"</span>, <span class="s">"reasoning-model"</span>),
+                 <span class="s">"human_review_over"</span>: <span class="s">10000</span>},
+}
+
+<span class="k">def</span> route(claim: Claim) -> dict:
+    task = <span class="s">"decision"</span> <span class="k">if</span> claim.amount > <span class="s">1000</span> <span class="k">else</span> <span class="s">"triage"</span>
+    rule = ROUTES[task]
+    needs_human = claim.amount > rule.get(<span class="s">"human_review_over"</span>, float(<span class="s">"inf"</span>))
+    <span class="k">return</span> {<span class="s">"claim"</span>: claim.claim_id, <span class="s">"task"</span>: task,
+            <span class="s">"model"</span>: rule[<span class="s">"model"</span>], <span class="s">"human_review"</span>: needs_human, <span class="s">"env"</span>: ENV}
+
+<span class="k">def</span> load_claims():
+    <span class="k">if</span> ENV == <span class="s">"prod"</span>:
+        <span class="k">from</span> connectors <span class="k">import</span> warehouse   <span class="c"># your governed source</span>
+        <span class="k">return</span> warehouse.read(<span class="s">"claims_open"</span>, as_type=Claim)
+    <span class="k">return</span> synthetic_claims()
+
+<span class="k">if</span> __name__ == <span class="s">"__main__"</span>:
+    <span class="k">for</span> c <span class="k">in</span> list(load_claims())[:<span class="s">5</span>]:
+        print(route(c))</pre>
+  </div>
+  <div class="note" id="codeCopied" aria-live="polite">Sample code with made-up data, to show the style. Real engagements add tests, infrastructure as code, pipeline definitions and the implementation guide.</div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Let's talk about your project</h2>
+   <p>Tell me what you're trying to build or fix. I'll reply with a few questions and an outline of how I'd approach it, including the artifacts you'd get.</p>
+   <div class="btns">
+    <a class="btn solid" href="mailto:hexperformance@hex.com?subject=Consulting%20enquiry">Email me</a>
+    <button class="btn ghost" id="copyEmail2" type="button">Copy email address</button>
+   </div>
+   <div class="addr">Email: <span>hexperformance@hex.com</span></div>
+   <div class="addr" id="copied2" aria-live="polite"></div>
+  </div>
+  <ul>
+   <li>.NET, Microsoft applications, Azure and multicloud architecture</li>
+   <li>GenAI and agentic AI, from first prototype to production</li>
+   <li>Data platform design and cloud migration</li>
+   <li>Architecture, code and a step-by-step implementation guide, part time and remote</li>
+  </ul>
+ </div>
+</section>
+
+<footer>Harikrishnan Rajaram · Multicloud and AI solution architecture</footer>
+
+<script>
+{
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+ const domains = [
+  {tag:'Logistics', t:'Hadoop to Google Cloud migration with production agentic AI',
+   d:'Moved a large on-premises Hadoop estate to Google Cloud with Azure and AWS for DR, built a lakehouse and a data mesh across 10+ business domains, and scaled a first chatbot prototype into multi-agent workflows routing across Claude, GPT and Gemini.',
+   o:'40% higher platform throughput · fraud model at 94%+ precision'},
+  {tag:'Banking', t:'Claims and dispute decisions inside a regulated perimeter',
+   d:'Turned a manual, multi-day claims and dispute process into an auditable agent pipeline for intake, eligibility, fraud checks and decision rationale. Azure as the regulated primary, AWS for DR, Google Cloud for isolated model training, with GDPR and SOC 2 guardrails.',
+   o:'Claims handled in minutes instead of hours · 35% faster deployments'},
+  {tag:'Retail pharmacy', t:'Conversational AI for stores, web and mobile',
+   d:'Built the analytics backbone for sales, inventory and prescription data with demand forecasting, then a conversational and visual search assistant using multimodal Gemini, GPT and Vertex AI.',
+   o:'40% lower query cost · 60% operational savings · 99.9% uptime'},
+  {tag:'Payments and financial services', t:'Cloud management platform and AI helpdesk',
+   d:'Delivered a unified interface for managing data and analytics services on Google Cloud, and designed an AWS Bedrock helpdesk agent with retrieval, caching and guardrails.',
+   o:'Helpdesk agent promoted from prototype to production'},
+  {tag:'Medical devices and healthcare', t:'Real-time device monitoring on Azure',
+   d:'Designed FHIR-based health data services and IoT monitoring for connected medical devices, with Azure OpenAI for clinical documentation and machine learning for predictive maintenance, built for HIPAA.',
+   o:'Guardrailed AI outputs aligned to clinical safety review'},
+  {tag:'Insurance', t:'Claims and policy platform modernization',
+   d:'Led claims and policy architecture on DuckCreek, re-platformed integration services and moved rules engines and claims modules to Azure. Also rebuilt a Medicare Part D agent portal on Azure.',
+   o:'Legacy integration replaced with cloud services'},
+  {tag:'Utilities', t:'AWS modernization and smart-meter analytics',
+   d:'Led a cloud modernization program on AWS and designed analytics for smart-meter data and usage forecasting, backed by cost and return studies that secured multi-year commitments.',
+   o:'Feasibility studies that turned into multi-year programs'},
+  {tag:'Field service software', t:'Cloud-native field service platform',
+   d:'Unified CRM, inventory and ERP through event-driven integration, with a mobile workforce app and automated dispatch to invoicing, connecting on-premises systems to Azure microservices.',
+   o:'35% shorter cycle times · 40% more dispatch capacity'}
+ ];
+ document.getElementById('domains').innerHTML = domains.map(x =>
+  `<article class="dom"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="out">${esc(x.o)}</div></article>`).join('');
+
+
+ const more = [
+  {tag:"Logistics", t:"Real-time fraud detection on streaming claims",
+   d:"Architected a fraud and claims-prevention platform on BigQuery ML, Vertex AI custom models and Pub/Sub event streams that scores photo evidence, claim metadata and history as events arrive, on a pipeline processing millions of logistics events a day.",
+   o:"94%+ precision · millions in fraudulent payouts stopped each year"},
+  {tag:"Logistics", t:"Claude multi-agent claims resolution with production RAG",
+   d:"Designed role-based agents for intake, evidence review, policy lookup and decision rationale on Claude Opus and Sonnet with LangGraph, grounded by pgvector on Cloud SQL with Azure Cognitive Search as a second retrieval layer.",
+   o:"Sub-second retrieval across millions of documents"},
+  {tag:"Logistics", t:"Gemini multimodal claims and label understanding",
+   d:"Added image, video and document understanding to claims, damage assessment and shipping-label OCR, and built Vertex AI Agent Builder workflows that use a 1M+ token context to read a full shipment history in one call.",
+   o:"Whole claim packets reasoned over in a single call"},
+  {tag:"Logistics", t:"Voice and text GenAI across three clouds",
+   d:"Architected a hybrid Google Cloud, Azure and AWS platform pairing Vertex AI with GPT-4o for real-time tracking, claims and logistics queries, with multi-agent RAG on Cloud Composer coordinated through Azure Service Bus and Vision AI damage scoring.",
+   o:"Manual claims handling cut by more than 40%"},
+  {tag:"Customer care", t:"Contact center AI for high-volume inquiries",
+   d:"Architected Google Contact Center AI with Dialogflow CX, Agent Assist, Conversational Insights and Vertex AI virtual agents to automate self-service and give live agents real-time guidance.",
+   o:"Higher first-call resolution on high-volume lines"},
+  {tag:"Cross-industry", t:"Enterprise AI guardrails and red-team framework",
+   d:"Authored the guardrails standard for production LLMs: prompt-injection defense, schema-validated outputs, PII redaction, jailbreak testing, audit logs and human review, plus automated red-teaming, groundedness scoring, bias audits and drift dashboards.",
+   o:"Adopted as the delivery standard for every AI engagement"},
+  {tag:"Retail pharmacy", t:"Data platform consolidation and demand forecasting",
+   d:"Collapsed Teradata, Ab Initio, Business Objects and scattered reporting onto Azure, Databricks and Snowflake, then built machine learning models for medication demand forecasting and adherence predictions.",
+   o:"30% faster data processing · fewer stockouts"},
+  {tag:"Retail pharmacy", t:"AI shopping experience for web and mobile",
+   d:"Designed multimodal Gemini search for products and prescription labels, Vertex AI personalization and next-best-offer recommendations, and AWS Personalize and SageMaker targeting across channels.",
+   o:"Higher digital conversion · lower pharmacy call volume"},
+  {tag:"Banking", t:"Real-time risk analytics and spending prediction",
+   d:"Engineered Azure Synapse and Databricks pipelines for structured and unstructured banking data, feeding real-time risk analytics, regulatory reporting and feature stores, with AI models that predict card spending for fraud detection and personalization.",
+   o:"AI-ready feature stores for fraud and GenAI models"},
+  {tag:"Banking", t:"Full data center exit to Google Cloud",
+   d:"Designed the move of a bank's on-premises virtual machine estate to Google Cloud VMware Engine, with the application integrations and firewall rules needed for a clean lift and shift.",
+   o:"Data center exited onto Google Cloud"},
+  {tag:"Manufacturing", t:"Microsoft Fabric platform for ERP, SAP and product data",
+   d:"Architected an early Microsoft Fabric platform on a common data model that brings ERP, SAP and Stibo product data together and onboards new applications on the fly, with a working proof of concept and how-to artifacts for the build team.",
+   o:"Early Fabric adoption, proven with a working POC"},
+  {tag:"Medical device manufacturing", t:"GenAI operations for production quality",
+   d:"Integrated GenAI operations for anomaly detection on production lines to flag possible defects in medical equipment early, and automated reports and compliance summaries for device manufacturing.",
+   o:"Defects flagged earlier · compliance paperwork automated"},
+  {tag:"Retail, food chain and insurance", t:"213 PB data lake and data mesh under GDPR",
+   d:"Designed Dataflow jobs managing a 213 PB data lake with BigQuery and Redshift Spectrum, and a data mesh blueprint of domain-owned data products with federated governance and GDPR controls.",
+   o:"213 PB governed under GDPR"},
+  {tag:"Building materials", t:"Cloud migration with IoT event pipelines",
+   d:"Led migration of business-critical applications to Google Cloud and Azure, with IoT data collection, event-processing pipelines, streaming ingestion and an analytics schema on BigQuery.",
+   o:"Measurable infrastructure cost reduction"},
+  {tag:"Telecom and insurance", t:"Azure modernization of SAP, Oracle and integration estates",
+   d:"Owned Azure migration blueprints for Fortune 500 telecom and insurance enterprises, moving SAP applications and Oracle databases to Azure and designing integration patterns joining BizTalk, SAP and cloud-native apps.",
+   o:"Lower operating cost on modernized estates"}
+ ];
+ document.getElementById('more-domains').innerHTML = more.map(x =>
+  `<article class="dom"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="out">${esc(x.o)}</div></article>`).join('');
+
+ const svc = [
+  ['Multicloud architecture','Target architectures across Azure, AWS and Google Cloud, landing zones, DR, cost and security design.'],
+  ['GenAI and agentic AI','RAG, multi-agent orchestration, model selection and routing across Claude, GPT, Gemini and Grok.'],
+  ['Responsible AI guardrails','PII redaction, grounding checks, jailbreak resistance, audit trails and human review steps.'],
+  ['Data platforms','Lakehouse, data mesh and warehouse design on Databricks, Snowflake, BigQuery and Synapse.'],
+  ['Cloud migration and modernization','Hadoop, .NET and legacy estates moved to the cloud, refactored to cloud-native services.'],
+  ['DevSecOps and IaC','Terraform, GitHub Actions, Azure DevOps and database CI/CD designs so your team can ship changes safely.'],
+  ['.NET and C# application architecture','.NET Core, C#, ASP.NET, Blazor and Angular apps, microservices and REST APIs, designed or refactored for Azure.'],
+  ['Azure OpenAI and Semantic Kernel','GenAI apps built on Azure OpenAI and Semantic Kernel inside your Microsoft estate, with GitHub Copilot to speed up delivery.'],
+  ['Microsoft 365, SharePoint and integration','SharePoint, Office 365 integration, BizTalk and Azure AD identity, connected cleanly to your cloud services.'],
+  ['Microsoft Fabric and Power BI','Fabric data platforms on a common data model, with Synapse, Data Factory and Power BI reporting.']
+ ];
+ document.getElementById('svc').innerHTML = svc.map(([h,p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+ const steps = [
+  ['Frame the problem','We agree on the business outcome and the constraints first.'],
+  ['Compare options','Clouds, models and platforms weighed on cost, speed and compliance.'],
+  ['Architect and code','Architecture, working code and realistic synthetic data, no access to your real data needed.'],
+  ['Write the guide','A step-by-step implementation document covering setup, configuration, testing and go-live.'],
+  ['Your team implements','You follow the guide and switch the config to your real sources; you own it from day one.']
+ ];
+ document.getElementById('steps').innerHTML = steps.map(([b,s]) => `<div class="step"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+ const email = 'hexperformance@hex.com';
+ const copy = (text, out, ok) => {
+  if (!navigator.clipboard) { out.textContent = 'Copy is not available here. Select the text instead.'; return; }
+  navigator.clipboard.writeText(text).then(() => { out.textContent = ok; })
+   .catch(() => { out.textContent = 'Copy is not available here. Select the text instead.'; });
+ };
+ document.getElementById('copyEmail').addEventListener('click', () => copy(email, document.getElementById('copied'), 'Email address copied.'));
+ document.getElementById('copyEmail2').addEventListener('click', () => copy(email, document.getElementById('copied2'), 'Email address copied.'));
+ document.getElementById('copyCode').addEventListener('click', () => copy(document.getElementById('code').textContent, document.getElementById('codeCopied'), 'Code copied.'));
+}
+</script>
+</body>
+</html>
