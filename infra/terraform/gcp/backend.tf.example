@@ -1,0 +1,8 @@
+# Remote state for the Google Cloud root. Copy to backend.tf and replace the dummy values.
+# Create the GCS bucket first (versioning on). Access uses your gcloud sign-in or workload identity.
+terraform {
+  backend "gcs" {
+    bucket = "claimpilot-tfstate-example"
+    prefix = "claimpilot/gcp"
+  }
+}

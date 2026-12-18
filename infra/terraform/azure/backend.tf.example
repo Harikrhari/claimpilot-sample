@@ -1,0 +1,12 @@
+# Remote state for the Azure root. Copy to backend.tf and replace the dummy values.
+# Create the storage account and container first (see docs/IMPLEMENTATION_GUIDE.md, part 4).
+# Access uses your Azure sign-in (use_azuread_auth); no storage keys go in this file.
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "rg-claimpilot-tfstate"
+    storage_account_name = "stclaimpilottfstate001"
+    container_name       = "tfstate"
+    key                  = "claimpilot/azure.tfstate"
+    use_azuread_auth     = true
+  }
+}

@@ -3,7 +3,7 @@ terraform {
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.0" }
   }
-  # backend "s3" {}   # configure in backend.tf: bucket, key, region, use_lockfile = true
+  # backend "s3" {}   # copy backend.tf.example to backend.tf: bucket, key, region, use_lockfile = true
 }
 
 provider "aws" {

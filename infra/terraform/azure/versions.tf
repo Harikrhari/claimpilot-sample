@@ -3,7 +3,7 @@ terraform {
   required_providers {
     azurerm = { source = "hashicorp/azurerm", version = ">= 4.9, < 5.0" }
   }
-  # backend "azurerm" {}   # configure in backend.tf: resource_group_name, storage_account_name, container_name, key
+  # backend "azurerm" {}   # copy backend.tf.example to backend.tf: resource_group_name, storage_account_name, container_name, key
 }
 
 provider "azurerm" {

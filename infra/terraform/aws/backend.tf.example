@@ -1,0 +1,11 @@
+# Remote state for the AWS root. Copy to backend.tf and replace the dummy values.
+# Create the S3 bucket first (versioning on). Credentials come from your AWS profile or OIDC role.
+terraform {
+  backend "s3" {
+    bucket       = "claimpilot-tfstate-000000000000"
+    key          = "claimpilot/aws.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

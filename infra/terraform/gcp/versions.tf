@@ -3,7 +3,7 @@ terraform {
   required_providers {
     google = { source = "hashicorp/google", version = "~> 6.0" }
   }
-  # backend "gcs" {}   # configure in backend.tf: bucket, prefix
+  # backend "gcs" {}   # copy backend.tf.example to backend.tf: bucket, prefix
 }
 
 provider "google" {
