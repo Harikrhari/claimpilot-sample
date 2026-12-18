@@ -9,6 +9,8 @@ Contact: hexperformance@hex.com
 
 About the architect: see [consulting/](consulting/) for certifications, past programs by industry and services.
 
+One-page overview of this package: [showcase/index.html](showcase/index.html).
+
 > All data in `data/dummy/` is synthetic. Names use example.com addresses and 555-01xx numbers.
 > Policy wordings are invented for the demo and are not real insurance contracts.
 
@@ -48,6 +50,7 @@ infra/terraform/      azure/ (primary + Front Door) · aws/ (warm standby) · gc
 .github/workflows/    CI: lint, tests, terraform validate, build once and push to ACR and ECR
 docs/                 IMPLEMENTATION_GUIDE.md
 consulting/           about the architect: certifications, programs and services
+showcase/             one-page overview of the package (index.html)
 ```
 
 ## Going to production

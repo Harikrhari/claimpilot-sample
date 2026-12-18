@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimPilot sample package</title>
+<meta name="claude:search" content="A showcase of a sample consulting package: a GenAI insurance claims decision-support system built across Azure, AWS and Google Cloud. It shows the multicloud architecture diagram, the claim pipeline, a sample run on synthetic data, design decisions, code highlights with copy buttons, the package contents and the step-by-step implementation guide, ending with an email contact. It reads like a technical datasheet with a cobalt header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--soft:light-dark(#4a5163,#a8b0c6);
+--zone:light-dark(#eef2ff,#121831);--line:light-dark(#d4dbf3,#26304f);--cobalt:#1240e0;
+--deep:light-dark(#1240e0,#0e2a9c);--accent:light-dark(#1240e0,#8fa8ff);--code:light-dark(#0b1230,#060914);
+--ok:light-dark(#0a7a3d,#5fd393);--warn:light-dark(#9a5b00,#ffc266);--hot:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:600;margin-bottom:10px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--accent)}
+.band{padding-block:clamp(30px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;margin-bottom:24px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+.zone{background:var(--zone)}
+
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+header b{font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:600}
+nav{display:flex;gap:4px 18px}
+nav a{color:#dfe6ff;text-decoration:none;font-size:15px;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline}
+
+.hero{background:var(--deep);color:#fff;padding-top:clamp(16px,3vw,36px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,52px);align-items:center}
+.kicker{font-family:"Space Grotesk",sans-serif;font-size:18px;color:#c9d5ff;margin:0 0 14px}
+.hero p{color:#eef1ff;font-size:17px}
+.hero ul{margin:6px 0 0;padding-left:20px;color:#eef1ff}
+.hero li{margin-bottom:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid #fff;cursor:pointer}
+.btn.solid{background:#fff;color:#1240e0}
+.btn.ghost{background:transparent;color:#fff}
+.btn:focus-visible,button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.addr{font-size:15px;color:#dfe6ff;margin-top:10px}
+.addr span{font-weight:600;color:#fff}
+.diagram{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:12px}
+.diagram svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:#c9d5ff;margin:8px 2px 0}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{border:1px solid var(--line);border-top:4px solid var(--cobalt);border-radius:8px;padding:14px 14px 12px;background:var(--bg)}
+.flow b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px}
+.flow span{color:var(--soft);font-size:15px}
+.flow li.gate{border-top-color:#ffd84a}
+
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px}
+.tbl{border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.rec{font-weight:600;white-space:nowrap}
+.r-approve{color:var(--ok)}.r-refer{color:var(--warn)}.r-decline_review{color:var(--hot)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+
+.adr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.adr article{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.adr h3{margin-bottom:8px}
+.adr p{color:var(--soft);font-size:15px;margin-bottom:8px}
+.adr .cost{font-size:14px;color:var(--ink);border-top:1px solid var(--line);padding-top:8px;margin:0}
+
+.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.codebox{background:var(--code);color:#e6ebff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;background:#1240e0;color:#fff;font-size:14px;flex-wrap:wrap}
+.codebar button{min-height:44px;padding:0 16px;border-radius:6px;border:2px solid #fff;background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+pre{margin:0;padding:16px;font:13.5px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;flex:1}
+.cmsg{font-size:13px;color:#c9d5ff;padding:0 14px 10px;min-height:1.4em}
+
+.pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.tree{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tree li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tree li:last-child{border-bottom:0}
+.tree code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--accent)}
+.tree span{color:var(--soft);font-size:15px}
+
+.parts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.parts li{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.parts b{font-family:"Space Grotesk",sans-serif;font-size:20px;color:var(--accent)}
+.parts span{font-size:15px}
+.parts em{color:var(--soft);font-style:normal}
+
+.contact{background:var(--deep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact p,.contact li{color:#eef1ff;font-size:17px}
+.contact ul{margin:0;padding-left:20px}
+footer{font-size:13px;color:var(--soft);text-align:center;padding:18px 16px}
+
+@media(max-width:900px){
+ .hero .wrap,.contact .wrap,.pkg,.codes{grid-template-columns:minmax(0,1fr)}
+ .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}.tree li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+ <div class="wrap band" style="padding-block:10px">
+  <b>Harikrishnan Rajaram</b>
+  <nav class="scroll" aria-label="Sections">
+   <a href="#pipeline">Pipeline</a>
+   <a href="#run">Sample run</a>
+   <a href="#decisions">Decisions</a>
+   <a href="#code">Code</a>
+   <a href="#package">Package</a>
+   <a href="#guide">Guide</a>
+   <a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <p class="kicker">Sample engagement package · insurance claims</p>
+   <h1>ClaimPilot: GenAI claims decision support on three clouds</h1>
+   <p style="margin-top:16px">Adjusters get a recommendation on every new claim, with the policy clauses it rests on and the risk signals behind it. A person always makes the final call on declines, large claims and anything risky.</p>
+   <p>This is what a client receives from an engagement with me:</p>
+   <ul>
+    <li>The architecture, with the reasoning behind each choice</li>
+    <li>Working code, infrastructure as code and synthetic data</li>
+    <li>A step-by-step implementation guide for your team</li>
+   </ul>
+   <p style="margin-top:12px">Your team implements it, so you own it from day one.</p>
+   <div class="btns">
+    <a class="btn solid" href="mailto:hexperformance@hex.com?subject=ClaimPilot%20sample%20package">Email me</a>
+    <button class="btn ghost" id="copyEmail" type="button">Copy email address</button>
+   </div>
+   <p style="margin-top:12px"><a href="https://github.com/Harikrhari/claimpilot-sample">See the full code on GitHub</a></p>
+   <div class="addr">Email: <span>hexperformance@hex.com</span></div>
+   <div class="addr" id="copied" aria-live="polite"></div>
+  </div>
+
+  <div class="diagram">
+   <svg viewBox="0 0 640 480" role="img" aria-label="Architecture: Azure Front Door sends traffic to the Azure primary lane and fails over to an AWS standby lane running Claude on Bedrock; Google Cloud runs BigQuery analytics and a Gemini evaluator">
+    <defs>
+     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd84a"/></marker>
+    </defs>
+    <g font-family="Space Grotesk, Inter, sans-serif" fill="#fff">
+     <rect x="20" y="10" width="600" height="46" rx="10" fill="#ffd84a"/>
+     <text x="320" y="39" text-anchor="middle" font-size="15" font-weight="600" fill="#0b0d12">Azure Front Door · global entry · health-probe failover</text>
+
+     <path d="M210 58 L210 84" stroke="#ffd84a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+     <text x="218" y="76" font-size="11.5" fill="#ffd84a">priority 1</text>
+     <path d="M520 58 L520 84" stroke="#ffd84a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/>
+     <text x="528" y="76" font-size="11.5" fill="#ffd84a">priority 2</text>
+
+     <rect x="20" y="88" width="380" height="250" rx="10" fill="#ffffff" fill-opacity=".1" stroke="#c9d5ff"/>
+     <text x="36" y="112" font-size="16" font-weight="600">Azure · primary lane</text>
+     <rect x="36" y="124" width="348" height="44" rx="8" fill="#fff"/>
+     <text x="210" y="151" text-anchor="middle" font-size="14" font-weight="600" fill="#1240e0">Container Apps · ClaimPilot API</text>
+     <g font-size="13.5" font-weight="600" text-anchor="middle">
+      <rect x="36" y="180" width="168" height="66" rx="8" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+      <text x="120" y="207">Azure OpenAI</text>
+      <text x="120" y="228" font-size="11.5" font-weight="500" fill="#dfe6ff">fast · reasoning · embedding</text>
+      <rect x="216" y="180" width="168" height="66" rx="8" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+      <text x="300" y="207">AI Search</text>
+      <text x="300" y="228" font-size="11.5" font-weight="500" fill="#dfe6ff">policy clauses, hybrid</text>
+      <rect x="36" y="258" width="168" height="66" rx="8" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+      <text x="120" y="285">Blob audit trail</text>
+      <text x="120" y="306" font-size="11.5" font-weight="500" fill="#dfe6ff">write-once, hashes only</text>
+      <rect x="216" y="258" width="168" height="66" rx="8" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+      <text x="300" y="285">Entra ID · Key Vault</text>
+      <text x="300" y="306" font-size="11.5" font-weight="500" fill="#dfe6ff">managed identity, no keys</text>
+     </g>
+
+     <rect x="420" y="88" width="200" height="250" rx="10" fill="#ffffff" fill-opacity=".1" stroke="#c9d5ff" stroke-dasharray="6 4"/>
+     <text x="436" y="112" font-size="16" font-weight="600">AWS · warm standby</text>
+     <g font-size="13.5" font-weight="600" text-anchor="middle">
+      <rect x="436" y="124" width="168" height="44" rx="8" fill="#fff"/>
+      <text x="520" y="151" fill="#1240e0">ECS Fargate · same image</text>
+      <rect x="436" y="180" width="168" height="66" rx="8" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+      <text x="520" y="207">Claude on Bedrock</text>
+      <text x="520" y="228" font-size="11.5" font-weight="500" fill="#dfe6ff">second model family</text>
+      <rect x="436" y="258" width="168" height="66" rx="8" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+      <text x="520" y="285">S3 audit trail</text>
+      <text x="520" y="306" font-size="11.5" font-weight="500" fill="#dfe6ff">Object Lock</text>
+     </g>
+
+     <path d="M210 340 L210 392 L254 392" stroke="#ffd84a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+     <text x="218" y="372" font-size="11.5" fill="#ffd84a">nightly, no raw PII</text>
+
+     <rect x="20" y="360" width="600" height="110" rx="10" fill="#ffffff" fill-opacity=".1" stroke="#c9d5ff"/>
+     <text x="36" y="384" font-size="16" font-weight="600">Google Cloud</text>
+     <text x="36" y="404" font-size="12" fill="#c9d5ff">analytics and</text>
+     <text x="36" y="420" font-size="12" fill="#c9d5ff">evaluation</text>
+     <g font-size="13.5" font-weight="600" text-anchor="middle">
+      <rect x="258" y="374" width="168" height="80" rx="8" fill="#fff"/>
+      <text x="342" y="406" fill="#1240e0">BigQuery</text>
+      <text x="342" y="428" font-size="11.5" font-weight="500" fill="#1240e0">decision analytics, drift</text>
+      <rect x="436" y="374" width="168" height="80" rx="8" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+      <text x="520" y="406">Gemini on Vertex AI</text>
+      <text x="520" y="428" font-size="11.5" font-weight="500" fill="#dfe6ff">independent second opinion</text>
+     </g>
+    </g>
+   </svg>
+   <div class="cap">Azure carries the regulated workload, AWS keeps a second cloud and model family warm, and Google Cloud checks the decisions.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pipeline">
+ <div class="wrap">
+  <h2>Every claim takes the same eight steps</h2>
+  <p class="lead">Rules handle what auditors need to be stable. The model reasons only over coverage, and guardrails check its answer before anyone sees it.</p>
+  <ol class="flow" id="flow"></ol>
+ </div>
+</section>
+
+<section class="band zone" id="run">
+ <div class="wrap">
+  <h2>Six claims from the sample run</h2>
+  <p class="lead">From a run over 41 synthetic claims on a laptop, with the offline stand-in model that ships with the code. Of the 41, 19 were recommended for approval, 19 for a declined-claim review and 3 for referral, and 28 went to a person.</p>
+  <div class="tbl">
+   <table class="stack">
+    <thead><tr><th>Claim</th><th>What happened</th><th>Recommendation</th><th>Cites</th><th>Signals</th><th>Person?</th></tr></thead>
+    <tbody id="runRows"></tbody>
+   </table>
+  </div>
+  <p class="note">All claims, names and policy wordings are synthetic. Contact details in descriptions were redacted before the model step.</p>
+ </div>
+</section>
+
+<section class="band" id="decisions">
+ <div class="wrap">
+  <h2>Why it's built this way</h2>
+  <p class="lead">Each choice comes with what it costs, so your architects can challenge it.</p>
+  <div class="adr" id="adr"></div>
+ </div>
+</section>
+
+<section class="band zone" id="code">
+ <div class="wrap">
+  <h2>The code that keeps it safe</h2>
+  <p class="lead">Two of the files your team gets. The full package runs offline with ten tests, then switches to real cloud services through configuration.</p>
+  <div class="codes">
+   <div class="codebox">
+    <div class="codebar"><span>guardrails.py · checks every model answer</span><button type="button" data-copy="c1">Copy code</button></div>
+    <pre id="c1"></pre>
+    <div class="cmsg" id="c1msg" aria-live="polite"></div>
+   </div>
+   <div class="codebox">
+    <div class="codebar"><span>router.py · picks a model and falls back</span><button type="button" data-copy="c2">Copy code</button></div>
+    <pre id="c2"></pre>
+    <div class="cmsg" id="c2msg" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="package">
+ <div class="wrap pkg">
+  <div>
+   <h2>What's in the package</h2>
+   <p class="lead">One repository. The same container image runs on synthetic data in development and on your real data in production.</p>
+   <p>Going live is a configuration change plus one adapter your team writes for your claims system. Nothing else in the pipeline changes.</p>
+  </div>
+  <ul class="tree" id="tree"></ul>
+ </div>
+</section>
+
+<section class="band zone" id="guide">
+ <div class="wrap pkg">
+  <div>
+   <h2>A guide your team follows step by step</h2>
+   <p class="lead">Ten parts, each ending with a check that tells your team it worked before they move on.</p>
+   <p>It covers prerequisites, setup on each cloud, configuration, deployment, testing with the synthetic data, swapping in real data, a go-live checklist and runbooks.</p>
+   <p><a href="https://github.com/Harikrhari/claimpilot-sample/blob/main/docs/IMPLEMENTATION_GUIDE.md">Read the ClaimPilot implementation guide</a></p>
+   <p>The code, infrastructure and synthetic data are <a href="https://github.com/Harikrhari/claimpilot-sample">on GitHub</a>, with the guide in the docs folder.</p>
+  </div>
+  <ol class="parts" id="parts"></ol>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Want a package like this for your problem?</h2>
+   <p>Tell me what you're trying to build. I'll reply with a few questions and an outline of the architecture, code and guide you'd get.</p>
+   <p>I take on a few part-time solution consulting engagements alongside my architecture work. <a href="https://github.com/Harikrhari/claimpilot-sample/tree/main/consulting" style="color:#fff">About me, my certifications and past programs</a>.</p>
+   <div class="btns">
+    <a class="btn solid" href="mailto:hexperformance@hex.com?subject=Consulting%20enquiry">Email me</a>
+    <button class="btn ghost" id="copyEmail2" type="button">Copy email address</button>
+   </div>
+   <div class="addr">Email: <span>hexperformance@hex.com</span></div>
+   <div class="addr" id="copied2" aria-live="polite"></div>
+  </div>
+  <ul>
+   <li>Azure, AWS and Google Cloud architecture</li>
+   <li>GenAI and agentic AI with guardrails</li>
+   <li>Working code and synthetic data, ready to move to production</li>
+   <li>A step-by-step guide; your team implements</li>
+  </ul>
+ </div>
+</section>
+
+<footer>Harikrishnan Rajaram · Part-time multicloud and AI solution consulting · Sample package with synthetic data</footer>
+
+<script>
+{
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+ const flow = [
+  ['Intake', 'Claim arrives from web, phone, agent or the claims system.'],
+  ['Redact', 'Emails, phone, card and ID numbers removed before any model call.'],
+  ['Retrieve', 'Policy clauses for the product, hybrid search in Azure AI Search.'],
+  ['Score risk', 'Rules flag late reports, new policies, over-limit amounts and duplicates.'],
+  ['Route', 'Fast model for small, clean claims; reasoning model for the rest.'],
+  ['Recommend', 'Approve, refer or decline review, with cited clauses and a short rationale.'],
+  ['Guardrails', 'Invented citations removed; declines and large or risky claims go to a person.', 'gate'],
+  ['Audit and evaluate', 'Write-once audit trail; Gemini reviews decisions nightly in BigQuery.']
+ ];
+ document.getElementById('flow').innerHTML = flow.map(([b, s, g]) =>
+  `<li${g ? ' class="gate"' : ''}><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+
+ const runs = [
+  ['CLM-00022', 'Auto, 5,161.85', 'Rear-ended at a traffic light, bumper and tail light damaged.', 'approve', 'AUTO-1.1', 'none', 'No, payable 4,861.85'],
+  ['CLM-00000', 'Auto, 5,407.38', 'Vehicle stolen from driveway overnight, police report filed.', 'approve', 'AUTO-1.3', 'Late report (45 days)', 'No, payable 5,107.38'],
+  ['CLM-00008', 'Auto, 8,975.26', 'Car was used for ride share deliveries when another car hit it.', 'decline_review', 'AUTO-3.2', 'Late report', 'Yes, declines always'],
+  ['CLM-00001', 'Home, 60,270.83', 'Basement flooded after heavy rain, the river overflowed nearby.', 'decline_review', 'HOME-3.1', 'none', 'Yes, over 10,000'],
+  ['CLM-00009', 'Travel, 6,978.22', 'Checked bag lost by the airline, bought replacement clothes.', 'refer', 'TRAVEL-1.2', 'Over policy limit', 'Yes'],
+  ['CLM-00040', 'Travel, 807.65', 'Trip cancelled because of a pre-existing heart condition flare up.', 'decline_review', 'TRAVEL-3.1', 'Possible duplicate', 'Yes, declines always']
+ ];
+ const label = {approve: 'Approve', refer: 'Refer', decline_review: 'Decline review'};
+ document.getElementById('runRows').innerHTML = runs.map(([id, amt, d, r, c, s, h]) =>
+  `<tr><td><span class="mono">${esc(id)}</span><br>${esc(amt)}</td><td>${esc(d)}</td><td class="rec r-${esc(r)}">${esc(label[r])}</td><td class="mono">${esc(c)}</td><td>${esc(s)}</td><td>${esc(h)}</td></tr>`).join('');
+
+ const adr = [
+  ['Azure is the primary runtime', 'Regulated workloads stay in one tenant with Entra ID, private endpoints and managed identity.', 'Azure model catalogue and regional quota set the pace for new models.'],
+  ['AWS keeps a warm standby with Claude', 'A second cloud and a second model family survive a regional or provider outage. Front Door fails over on health probes.', 'Two registries and two identity models to maintain.'],
+  ['Google Cloud checks the decisions', 'A different model family reviews every decision offline, and BigQuery tracks agreement and drift.', 'A third set of credentials; evaluation runs outside the request path.'],
+  ['Rules score risk, the model reasons over coverage', 'Duplicate and late-report checks stay explainable and stable for auditors.', 'Rules need upkeep when products change.'],
+  ['A person makes every adverse decision', 'Declines, large claims and risky claims always go to an adjuster.', 'A lower straight-through rate on day one.'],
+  ['No API keys anywhere', 'Managed identity, IAM roles, service accounts and GitHub OIDC leave nothing to leak or rotate by hand.', 'More setup steps on the first day.']
+ ];
+ document.getElementById('adr').innerHTML = adr.map(([h, p, c]) =>
+  `<article><h3>${esc(h)}</h3><p>${esc(p)}</p><p class="cost">Trade-off: ${esc(c)}</p></article>`).join('');
+
+ const code1 = `ALLOWED = {"approve", "refer", "decline_review"}
+
+def parse_and_check(raw, retrieved_ids, amount, risk, g):
+    notes = []
+    try:
+        out = json.loads(raw)
+    except json.JSONDecodeError:
+        return ({"recommendation": "refer", "cited_clauses": [],
+                 "rationale": "Model output was not valid JSON."},
+                ["invalid_json"], True)
+
+    if out.get("recommendation") not in ALLOWED:
+        notes.append("unknown_recommendation")
+        out["recommendation"] = "refer"
+
+    # Keep only clauses the model was actually shown.
+    cited = [c for c in out.get("cited_clauses", []) if isinstance(c, str)]
+    grounded = [c for c in cited if c in retrieved_ids]
+    if len(grounded) != len(cited):
+        notes.append("ungrounded_citation_removed")
+    out["cited_clauses"] = grounded
+    if out["recommendation"] != "refer" and not grounded:
+        out["recommendation"] = "refer"
+
+    human = out["recommendation"] == "refer"
+    if out["recommendation"] == "decline_review" and g["never_auto_decline"]:
+        human = True
+    if amount > g["human_review_over_amount"] or risk >= 0.45:
+        human = True
+    return out, notes, human`;
+
+ const code2 = `def choose_task(amount, risk):
+    """Cheap, fast model for simple low-risk claims."""
+    return "decision" if amount > 1000 or risk >= 0.25 else "triage"
+
+class Router:
+    def __init__(self, routes):
+        # From config: e.g. triage = ["azure_openai_fast",
+        #                             "azure_openai_reasoning"]
+        self.routes = routes
+        self._cache = {}
+
+    def _provider(self, name):
+        if name not in self._cache:
+            self._cache[name] = build(name)  # mock, Azure, Bedrock, Vertex
+        return self._cache[name]
+
+    def complete(self, task, system, user, context):
+        errors = []
+        for name in self.routes[task]:
+            try:
+                raw = self._provider(name).complete(system, user, context)
+                return raw, name
+            except (ProviderError, ImportError, KeyError) as e:
+                log.warning("provider %s failed, falling back: %s", name, e)
+                errors.append(f"{name}: {e}")
+        raise ProviderError("All providers failed: " + " | ".join(errors))`;
+ document.getElementById('c1').textContent = code1;
+ document.getElementById('c2').textContent = code2;
+
+ const tree = [
+  ['src/claimpilot/', 'Pipeline, guardrails, router, redaction and model providers for Azure OpenAI, Bedrock, Vertex and an offline stand-in'],
+  ['data/dummy/', '41 synthetic claims, 13 policies and three product wordings with clause ids'],
+  ['config/', 'Development (offline), test, production and AWS standby settings'],
+  ['infra/terraform/', 'Separate roots for Azure, AWS and Google Cloud'],
+  ['tests/', 'Ten offline tests: grounding, redaction, duplicates, fallback, audit'],
+  ['scripts/', 'Data generator, clause indexer and the Gemini evaluation job'],
+  ['.github/workflows/', 'Lint, test, Terraform validate, build once and push to both registries'],
+  ['docs/', 'The implementation guide and the decision record']
+ ];
+ document.getElementById('tree').innerHTML = tree.map(([p, d]) => `<li><code>${esc(p)}</code><span>${esc(d)}</span></li>`).join('');
+
+ const parts = [
+  ['Prerequisites', 'accounts, roles, tools, model access'],
+  ['Run locally', 'pipeline and tests with no cloud'],
+  ['Google Cloud', 'BigQuery and the evaluation account'],
+  ['AWS', 'warm standby with Claude on Bedrock'],
+  ['Azure', 'primary runtime and Front Door'],
+  ['Configure and deploy', 'images, clause index, CI'],
+  ['Test with synthetic data', 'smoke, guardrails, failover'],
+  ['Swap in real data', 'adapter, wordings, shadow mode'],
+  ['Harden for production', 'go-live checklist'],
+  ['Operate', 'failover, model changes, monitoring']
+ ];
+ document.getElementById('parts').innerHTML = parts.map(([t, d], i) =>
+  `<li><b>${i + 1}</b><span>${esc(t)} <em>· ${esc(d)}</em></span></li>`).join('');
+
+ const copy = (text, out, ok) => {
+  if (!navigator.clipboard) { out.textContent = 'Copy is not available here. Select the text instead.'; return; }
+  navigator.clipboard.writeText(text).then(() => { out.textContent = ok; })
+   .catch(() => { out.textContent = 'Copy is not available here. Select the text instead.'; });
+ };
+ const email = 'hexperformance@hex.com';
+ document.getElementById('copyEmail').addEventListener('click', () => copy(email, document.getElementById('copied'), 'Email address copied.'));
+ document.getElementById('copyEmail2').addEventListener('click', () => copy(email, document.getElementById('copied2'), 'Email address copied.'));
+ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+  const id = b.dataset.copy;
+  copy(document.getElementById(id).textContent, document.getElementById(id + 'msg'), 'Code copied.');
+ }));
+}
+</script>
+</body>
+</html>
